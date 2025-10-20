@@ -1,0 +1,207 @@
+.UI{
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.5);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal{
+    width: 50vw;
+    height: 50vh;
+    position: relative;
+    color: black;
+    background-color: white;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.input_level{
+    background-color: transparent;
+    border: none;
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 0.2rem;
+    text-align: center;
+    width: 20%;
+    outline: none;
+    border-bottom: 2px solid black;
+    color: black;
+}
+
+.map_size{
+    color: gray;
+}
+
+.start{
+    position: relative;
+    top: 10%;
+    background-color: black;
+    color: white;
+    width: 25%;
+    height: 15%;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: transform 0.2s;
+    transform-origin: center;
+}
+
+.start:hover{
+    transform: scale(1.2);
+}
+
+@keyframes blink {
+    0% { background-color: rgb(188, 188, 188) ; }
+    50% { background-color: rgb(84, 84, 84); }
+    100% { background-color: rgb(188, 188, 188) }
+}
+
+.stage{
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-image: url('/bg.jpg');
+    background-size: cover;
+}
+
+.shake{
+    animation: shake 0.2s infinite
+}
+
+@keyframes shake{
+    0% {
+        transform: rotate(-1deg)
+    }
+    50%{
+        transform: rotate(1deg)
+    }
+    100%{
+        transform: rotate(0deg)
+    }
+}
+
+.map{
+    position: absolute;
+    height: 90vh;
+    width: 90vh;
+    left: calc(50vw - 45vh);
+    top: 5vh;
+    background-color: white;
+    z-index: 10;
+}
+
+.node{
+    border: solid 1px black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.revealed:not(.mine, .superbomb, .heal, .selectbomb){
+    background-color: transparent !important;
+}
+
+.node:not(.revealed):hover{
+    animation: blink 1s infinite;
+}
+
+.selectbomb{
+    background-color: aquamarine !important;
+}
+
+.mine{
+    background-color: red !important;
+}
+
+.superbomb{
+    background-color: black !important;
+}
+
+.heal{
+    animation: heal_blink 0.3s infinite
+}
+
+@keyframes heal_blink {
+    0%{
+        background-color: transparent;
+    }
+    100%{
+        background-color: lightgreen;
+    }
+}
+
+.map_cover{
+    position: absolute;
+    height: 90vh;
+    width: 90vh;
+    left: calc(50vw - 45vh);
+    top: 5vh;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    color: white;
+}
+
+.flagged{
+    
+    background-image: url('/flag.png');
+    background-size: cover;
+}
+
+.life{
+    position: absolute;
+    top: 2vh;
+    left: 2vw;
+    font-size: 2rem;
+    font-weight: bold;
+    color: white;
+}
+
+.selecting{
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.5);
+    top: 0;
+    left: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.select_red{
+    width: 10vh;
+    height: 10vh;
+    background-color: red;
+    border: solid 2px black;
+    border-radius: 50%;
+    margin: 0 2vh;
+    cursor: pointer;
+}
+
+.select_blue{
+    width: 10vh;
+    height: 10vh;
+    background-color: blue;
+    border: solid 2px black;
+    border-radius: 50%;
+    margin: 0 2vh;
+    cursor: pointer;
+}
